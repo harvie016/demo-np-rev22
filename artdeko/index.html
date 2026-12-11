@@ -249,6 +249,16 @@
                        text-transform:uppercase;color:var(--terra)}
 @media (max-width:900px){.works{grid-template-columns:1fr 1fr;gap:16px}}
 @media (max-width:560px){.works{grid-template-columns:1fr}}
+
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.works figure{margin:0;background:var(--line);border-radius:4px;overflow:hidden;position:relative}
+.works img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 65%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.works figure:hover img{transform:scale(1.03)}
+.works figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 16px 16px}
+.works figcaption b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:17px;line-height:1.2}
+.works figcaption span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);white-space:nowrap}
+@media (max-width:900px){.works{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media (max-width:560px){.works{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -333,18 +343,21 @@
 
 <!-- ---------- работы ---------- -->
 <section class="sec wrap" id="works">
-  <p class="kicker">Работы</p>
+  <div class="kicker">Работы</div>
   <h2>Смотрим на потолок, а не на мебель</h2>
-  <p class="sec-sub">Световые линии, фигуры и подсветка по периметру — на реальных объектах. Фотографии сделаны сразу после монтажа.</p>
+  <p class="sec-sub">Световые линии, фигуры и подсветка по периметру. Цена — за квадратный метр с монтажом и материалом.</p>
   <div class="works">
-    <figure><img src="photos/living/1_v3.jpg" loading="lazy" decoding="async" alt="Гостиная: матовый потолок со световой линией по периметру"><figcaption><b>Гостиная</b> · матовое полотно, линия по периметру <span>590 ₽/м²</span></figcaption></figure>
-    <figure><img src="photos/living/3_v3.jpg" loading="lazy" decoding="async" alt="Гостиная: световые линии на тёплом полотне"><figcaption><b>Гостиная</b> · линии и точечный свет <span>590 ₽/м²</span></figcaption></figure>
-    <figure><img src="photos/kitchen/1_v3.jpg" loading="lazy" decoding="async" alt="Кухня: глянцевый потолок с угловой подсветкой"><figcaption><b>Кухня</b> · глянец, угловая подсветка <span>1 190 ₽/м²</span></figcaption></figure>
-    <figure><img src="photos/kitchen/2_v3.jpg" loading="lazy" decoding="async" alt="Кухня: световые шевроны на глянцевом потолке"><figcaption><b>Кухня</b> · световые шевроны <span>1 190 ₽/м²</span></figcaption></figure>
-    <figure><img src="photos/kitchen/3_v3.jpg" loading="lazy" decoding="async" alt="Кухня: световой контур на глянцевом потолке"><figcaption><b>Кухня</b> · контур и точечный свет <span>1 190 ₽/м²</span></figcaption></figure>
+    <figure><img src="photos/living/1_v3.jpg" loading="lazy" decoding="async" alt="Гостиная: матовое полотно, линия по периметру"><figcaption><b>Гостиная: матовое полотно, линия по периметру</b><span>590&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/living/8_v1.jpg" loading="lazy" decoding="async" alt="Световая фигура: квадрат в ромбе"><figcaption><b>Световая фигура: квадрат в ромбе</b><span>1&nbsp;190&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/kitchen/4_v1.jpg" loading="lazy" decoding="async" alt="Световые фигуры и цветная подсветка"><figcaption><b>Световые фигуры и цветная подсветка</b><span>1&nbsp;190&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/kitchen/2_v3.jpg" loading="lazy" decoding="async" alt="Световые шевроны на глянце"><figcaption><b>Световые шевроны на глянце</b><span>1&nbsp;190&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/living/6_v1.jpg" loading="lazy" decoding="async" alt="Комната с окнами: LED по периметру и споты"><figcaption><b>Комната с окнами: LED по периметру и споты</b><span>590&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/kitchen/5_v1.jpg" loading="lazy" decoding="async" alt="Линия и точечный свет"><figcaption><b>Линия и точечный свет</b><span>1&nbsp;190&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/living/3_v3.jpg" loading="lazy" decoding="async" alt="Линии на тёплом полотне"><figcaption><b>Линии на тёплом полотне</b><span>590&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/kitchen/1_v3.jpg" loading="lazy" decoding="async" alt="Глянец с угловой подсветкой"><figcaption><b>Глянец с угловой подсветкой</b><span>1&nbsp;190&nbsp;₽ / м²</span></figcaption></figure>
+    <figure><img src="photos/kitchen/6_v1.jpg" loading="lazy" decoding="async" alt="Тёплая линия у окна"><figcaption><b>Тёплая линия у окна</b><span>1&nbsp;190&nbsp;₽ / м²</span></figcaption></figure>
   </div>
 </section>
-
 <!-- ---------- calculator ---------- -->
 <section class="sec wrap" id="calc">
   <p class="kicker">Предварительный расчёт</p>
