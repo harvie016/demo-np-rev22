@@ -14,14 +14,14 @@
 <meta property="og:description" content="Матовые, сатин, глянец, влагостойкие. Калькулятор сметы, бесплатный замер, монтаж за 1 день, гарантия по договору.">
 <meta property="og:url" content="https://harvie016.github.io/demo-np-rev22/vrn-02/">
 <meta property="og:image" content="">
-<meta property="og:image:alt" content="Гостиная с матовым натяжным потолком и световой линией">
+<meta property="og:image:alt" content="Гостиная с матовым натяжным потолком и подсветкой по периметру">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F4EFE7; --ink:#17150F; --muted:#6C6459; --terra:#C4461E; --line:rgba(23,21,15,.14);
+    --paper:#F4EFE7; --ink:#17150F; --muted:#6C6459; --terra:#C4461E; --terra-text:#A63A17; --line:rgba(23,21,15,.14);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:auto}
@@ -31,6 +31,7 @@
   h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0}
   .serif{font-family:"Instrument Serif",Georgia,serif}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   /* ---------- hero ---------- */
   .hero{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;
@@ -40,53 +41,12 @@
   .ghost-link{font-size:14px;color:var(--ink);text-decoration:none;
               border-bottom:1px solid rgba(23,21,15,.28);padding-bottom:3px;transition:color .2s,border-color .2s}
   .ghost-link:hover{color:var(--terra);border-bottom-color:var(--terra)}
-  .hero-shot{position:relative;margin:0;height:74vh;min-height:440px;overflow:hidden;border-radius:4px;
-             background:var(--line)}
-  .hero-shot img{width:100%;height:100%;object-fit:cover;display:block}
-  .hero-shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 22px 18px;
-             font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F3EBDC;
-             background:linear-gradient(to top,rgba(9,8,7,.78),rgba(9,8,7,0))}
-  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
   .hero h1{font-size:clamp(40px,5vw,72px);line-height:1.02;margin:22px 0 24px;max-width:13ch}
   .hero h1 span{display:block;font-style:italic;font-size:.58em;line-height:1.12;margin-top:14px;color:var(--muted)}
   .hero p{max-width:52ch;color:var(--muted);font-size:clamp(16px,1.5vw,19px)}
-  .metrics{display:flex;gap:44px;flex-wrap:wrap;margin-top:52px;border-top:1px solid var(--line);padding-top:26px}
+  .metrics{display:flex;gap:20px 32px;flex-wrap:wrap;margin-top:52px;border-top:1px solid var(--line);padding-top:26px}
   .metric b{display:block;font-family:"Instrument Serif",serif;font-size:34px;line-height:1}
   .metric span{font-size:13px;color:var(--muted)}
-  .hint{margin-top:44px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
-  .hint i{display:block;width:1px;height:34px;background:var(--ink);animation:drop 1.8s ease-in-out infinite}
-  @keyframes drop{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
-
-  /* ---------- tour ---------- */
-  .room{position:relative;height:300vh}
-  .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#0d0c0a}
-  .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-         opacity:0;transform:scale(1.06);will-change:opacity,transform;backface-visibility:hidden}
-  .veil{position:absolute;inset:0;pointer-events:none;z-index:3;
-        background:linear-gradient(to top,rgba(9,8,7,.93) 0%,rgba(9,8,7,.62) 26%,rgba(9,8,7,.18) 52%,rgba(9,8,7,0) 74%)}
-  .stage .meta{position:absolute;left:0;right:0;bottom:0;padding:0 0 54px;color:#F6F1E8;z-index:4}
-  .meta .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
-  .meta .num{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#E8834F}
-  .meta h2{font-size:clamp(34px,5.2vw,68px);line-height:1.02;margin:12px 0 10px;
-           text-shadow:0 2px 26px rgba(9,8,7,.45)}
-  .meta p{margin:0;max-width:44ch;color:rgba(246,241,232,.86);font-size:15px;
-          text-shadow:0 1px 18px rgba(9,8,7,.6)}
-  .meta .price{text-align:right;white-space:nowrap}
-  .meta .price b{display:block;font-family:"Instrument Serif",serif;font-size:clamp(26px,3.2vw,42px);line-height:1}
-  .meta .price span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,241,232,.6)}
-  .chip{position:absolute;top:32px;left:0;z-index:4;color:#F6F1E8}
-  .chip .brand{display:flex;align-items:center;gap:10px;font-size:15px}
-  .chip .dot{width:12px;height:12px;border-radius:50%;background:var(--terra)}
-  .chip .tag{margin-top:10px;display:inline-block;font-size:11px;letter-spacing:.14em;
-             text-transform:uppercase;border:1px solid rgba(246,241,232,.45);padding:5px 9px;border-radius:99px}
-
-  /* progress */
-  .bar{position:fixed;left:0;bottom:0;height:2px;background:var(--terra);width:0;z-index:9}
-  .dock{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:9;display:grid;gap:12px}
-  .dock button{width:9px;height:9px;border-radius:50%;border:0;padding:0;cursor:pointer;
-               background:rgba(246,241,232,.35);transition:.3s}
-  .dock button.on{background:#F6F1E8;transform:scale(1.35)}
-
   /* ---------- after ---------- */
   .after{padding:120px 24px 140px;background:var(--paper)}
 
@@ -94,7 +54,7 @@
   .sec{padding:110px 24px;border-top:1px solid var(--line)}
   .sec.dark{background:var(--ink);color:#F3EBDC;border-top:0}
   .sec.dark .sec-sub,.sec.dark .kicker{color:rgba(243,235,220,.62)}
-  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin:0 0 14px}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra-text);margin:0 0 14px}
   .sec h2{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;
            font-size:clamp(30px,4.2vw,54px);line-height:1.04;margin:0 0 16px;max-width:20ch}
   .sec-sub{color:var(--muted);font-size:15px;line-height:1.65;max-width:52ch;margin:0}
@@ -137,7 +97,8 @@
   .tariff{background:#FBF7F0;border:1px solid var(--line);border-radius:2px;padding:28px 24px;
           display:flex;flex-direction:column;gap:10px}
   .tariff.hot{background:var(--ink);color:#F3EBDC;border-color:var(--ink)}
-  .tariff .nm{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+  .tariff .nm{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-text)}
+  .tariff.hot .nm{color:#E8834F}
   .tariff h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px;margin:0}
   .tariff .pr{font-family:'Instrument Serif',serif;font-size:32px;letter-spacing:-.02em}
   .tariff .pr small{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.06em;
@@ -150,7 +111,7 @@
   /* reviews + guarantee */
   .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:52px}
   .quote p{font-family:'Instrument Serif',serif;font-size:20px;line-height:1.45;margin:0 0 16px}
-  .quote span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,235,220,.55)}
+  .quote span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,235,220,.72)}
   .guarantee{display:flex;flex-wrap:wrap;gap:14px 48px;margin-top:64px;padding-top:32px;
           border-top:1px solid rgba(243,235,220,.18);font-size:13px;color:rgba(243,235,220,.7)}
   .guarantee b{color:#F3EBDC;font-weight:600}
@@ -171,7 +132,7 @@
   .form input,.form textarea{width:100%;box-sizing:border-box;background:transparent;
           border:0;border-bottom:1px solid rgba(243,235,220,.28);padding:12px 0;font-family:inherit;
           font-size:16px;color:#F3EBDC;outline:none}
-  .form input::placeholder,.form textarea::placeholder{color:rgba(243,235,220,.42)}
+  .form input::placeholder,.form textarea::placeholder{color:rgba(243,235,220,.55)}
   .form input:focus,.form textarea:focus{border-bottom-color:var(--terra)}
   .form textarea{resize:vertical;min-height:70px}
   .form button{justify-self:start;margin-top:8px;background:var(--terra);color:#FFF6EC;border:0;
@@ -179,7 +140,7 @@
           cursor:pointer;transition:.18s}
   .form button:hover{background:#D9502A}
   .form .ok{font-size:13px;color:#A9C39B;min-height:18px}
-  .lead .side{font-size:14px;line-height:1.75;color:rgba(243,235,220,.66)}
+  .lead .side{font-size:14px;line-height:1.75;color:rgba(243,235,220,.74)}
   .lead .side b{display:block;color:#F3EBDC;font-family:'Instrument Serif',serif;font-weight:400;
           font-size:22px;margin:0 0 12px}
 
@@ -189,7 +150,7 @@
   .foot b{color:#F3EBDC;font-family:'Instrument Serif',serif;font-weight:400;font-size:22px}
   .foot a{color:#F3EBDC;text-decoration:none;border-bottom:1px solid rgba(243,235,220,.3)}
   .foot .legal{margin-top:34px;padding-top:22px;border-top:1px solid rgba(243,235,220,.14);
-          font-size:11px;color:rgba(243,235,220,.38);max-width:80ch}
+          font-size:11px;color:rgba(243,235,220,.62);max-width:80ch}
   .after h2{font-size:clamp(32px,4.4vw,56px);max-width:18ch;margin-bottom:16px}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:52px 0 0}
   .card{border-top:1px solid var(--line);padding-top:20px}
@@ -200,27 +161,18 @@
   .cta:hover{background:#a93a17}
 
   @media (max-width:720px){
-    .metrics{gap:26px}
-    .meta .price{display:none}
-    .dock{display:none}
+    .metrics{gap:18px 26px}
     .cards{grid-template-columns:1fr}
-    .room{height:240vh}
-    .hero{grid-template-columns:1fr;gap:32px;padding:64px 24px 40px;align-items:start}
+    .hero{grid-template-columns:1fr;gap:32px;padding:48px 24px 40px;align-items:start}
     .sec{padding:72px 20px}
     .after{padding:72px 20px 88px}
     .foot{padding:44px 20px 32px}
-    .hero-shot{display:none}
     .hero h1{font-size:clamp(38px,10vw,52px)}
     .calc,.steps,.tariffs,.quotes,.lead{grid-template-columns:1fr}
-    .meta .wrap{flex-direction:column;align-items:flex-start;gap:12px}
-    .meta h2{font-size:clamp(30px,8.4vw,44px)}
-    .stage .meta{padding-bottom:36px}
-    .veil{background:linear-gradient(to top,rgba(9,8,7,.96) 0%,rgba(9,8,7,.78) 32%,rgba(9,8,7,.3) 58%,rgba(9,8,7,0) 80%)}
+    .calc,.lead{gap:32px}
   }
   @media (prefers-reduced-motion: reduce){
-    .photo{transition:none}
-    .hero-shot img{transform:none !important}
-    .hint i{animation:none !important}
+    .work img{transition:none}
   }
 
 /* ---------- hero scene (no photos) ---------- */
@@ -253,7 +205,7 @@
   background:radial-gradient(80% 120% at 22% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%)}
 .fabric figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
 .fabric figcaption b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:19px}
-.fabric figcaption span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.fabric figcaption span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra-text)}
 .fabric figcaption i{font-style:normal;font-size:13px;line-height:1.45;color:var(--muted)}
 
 /* ---------- works (synthetic scenes) ---------- */
@@ -281,7 +233,7 @@
 .work:hover img{transform:scale(1.03)}
 .work figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 15px 15px}
 .work figcaption b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:16px}
-.work figcaption span{font-size:12px;letter-spacing:.06em;color:var(--terra);white-space:nowrap}
+.work figcaption span{font-size:12px;letter-spacing:.06em;color:var(--terra-text);white-space:nowrap}
 
 @media (max-width:980px){
   .fabrics{grid-template-columns:repeat(2,1fr)}
@@ -289,7 +241,14 @@
 }
 @media (max-width:720px){
   .hero-scene{display:none}
-  .fabrics,.works{grid-template-columns:1fr;gap:12px}
+  .fabrics,.works{grid-template-columns:repeat(2,1fr);gap:10px}
+  .fabric figcaption{padding:11px 12px 13px}
+  .fabric figcaption b{font-size:16px}
+  .fabric figcaption span{font-size:11px;letter-spacing:.04em}
+  .fabric figcaption i{font-size:12px;line-height:1.4}
+  .work figcaption{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px 12px}
+  .work figcaption b{font-size:14px;line-height:1.25}
+  .work figcaption span{font-size:11px;letter-spacing:.03em;white-space:normal}
 }
 
 .hs-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -394,9 +353,8 @@
         <circle cx="300" cy="150" r="7"/><circle cx="400" cy="150" r="7"/><circle cx="500" cy="150" r="7"/>
       </g>
     </svg>
-    <div class="hs-note">Световая линия по периметру · матовое полотно</div>
+    <div class="hs-note">Матовый натяжной потолок · подсветка по периметру</div>
   </div>
-  <div class="hint"><i></i><span>Листайте вниз</span></div>
 </section>
 
 <!-- fabrics -->
@@ -527,15 +485,15 @@
 
 <!-- block:works -->
 <section class="sec wrap" id="works">
-  <div class="kicker">Наши работы</div>
-  <h2>Световые линии, фигуры и подсветка</h2>
-  <p class="sec-sub">Решения, которые мы собираем чаще всего. Цена — за квадратный метр с монтажом и материалом.</p>
-  <div class="works">    <figure class="work"><div class="wscene w-perimeter"><i></i></div><figcaption><b>Линия по периметру</b><span>590 ₽ / м²</span></figcaption></figure>
-    <figure class="work"><div class="wscene w-chevron"><i></i><u></u></div><figcaption><b>Световые шевроны</b><span>1 190 ₽ / м²</span></figcaption></figure>
-    <figure class="work"><div class="wscene w-square"><i></i></div><figcaption><b>Фигура: квадрат</b><span>1 190 ₽ / м²</span></figcaption></figure>
-    <figure class="work"><div class="wscene w-float"><i></i></div><figcaption><b>Парящий контур</b><span>790 ₽ / м²</span></figcaption></figure>
-    <figure class="work"><div class="wscene w-track"><i></i><u></u><s></s></div><figcaption><b>Трековый свет</b><span>890 ₽ / м²</span></figcaption></figure>
-    <figure class="work"><div class="wscene w-niche"><i></i></div><figcaption><b>Световая ниша</b><span>1 190 ₽ / м²</span></figcaption></figure></div>
+  <div class="kicker">Примеры решений</div>
+  <h2>Натяжные потолки в интерьере</h2>
+  <p class="sec-sub">Матовые, сатиновые и глянцевые полотна, свет по периметру, фигуры и трековый свет. Цена — за м² с монтажом и материалом.</p>
+  <div class="works">    <figure class="work"><img src="photos/works/stock-01.jpg" alt="Пример: матовый натяжной потолок с линией света по периметру" loading="lazy" decoding="async"><figcaption><b>Матовый потолок с линией</b><span>590 ₽ / м²</span></figcaption></figure>
+    <figure class="work"><img src="photos/works/stock-02.jpg" alt="Пример: глянцевый натяжной потолок с шевронами" loading="lazy" decoding="async"><figcaption><b>Глянцевый потолок с шевронами</b><span>1 190 ₽ / м²</span></figcaption></figure>
+    <figure class="work"><img src="photos/works/stock-03.jpg" alt="Пример: глянцевый натяжной потолок с фигурой" loading="lazy" decoding="async"><figcaption><b>Глянцевый потолок с фигурой</b><span>1 190 ₽ / м²</span></figcaption></figure>
+    <figure class="work"><img src="photos/works/stock-04.jpg" alt="Пример: сатиновый парящий натяжной потолок" loading="lazy" decoding="async"><figcaption><b>Сатиновый парящий потолок</b><span>790 ₽ / м²</span></figcaption></figure>
+    <figure class="work"><img src="photos/works/stock-05.jpg" alt="Пример: глянцевый натяжной потолок с нишей" loading="lazy" decoding="async"><figcaption><b>Глянцевый потолок с нишей</b><span>1 190 ₽ / м²</span></figcaption></figure>
+    <figure class="work"><img src="photos/works/stock-06.jpg" alt="Пример: влагостойкий натяжной потолок с трековым светом" loading="lazy" decoding="async"><figcaption><b>Влагостойкий потолок с треками</b><span>890 ₽ / м²</span></figcaption></figure></div>
 </section>
 <!-- /block:works -->
 
@@ -567,8 +525,11 @@
         Привезём каталог полотен и профилей, замерим лазером каждую комнату, покажем, как потолок будет смотреться с вашим светом. Смету зафиксируем на бумаге — цена не изменится после монтажа.
       </div>
       <form class="form" id="leadForm" novalidate>
+        <label class="sr-only" for="fName">Как вас зовут</label>
         <input type="text" id="fName" placeholder="Как вас зовут" autocomplete="name" required>
+        <label class="sr-only" for="fPhone">Телефон</label>
         <input type="tel" id="fPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+        <label class="sr-only" for="fNote">Адрес или комментарий</label>
         <textarea id="fNote" placeholder="Адрес или комментарий (необязательно)"></textarea>
         <button type="submit">Записаться на замер</button>
         <div class="ok" id="formOk"></div>
